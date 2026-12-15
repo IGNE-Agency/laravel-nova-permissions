@@ -36,6 +36,11 @@ abstract class TestCase extends Orchestra
 {
     use InteractsWithNova;
 
+    /**
+     * The group of tests that run as an app without spatie/laravel-permission.
+     */
+    public const string WITHOUT_SPATIE = 'without-spatie';
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -62,14 +67,14 @@ abstract class TestCase extends Orchestra
      */
     protected function getPackageProviders($app): array
     {
-        return [
+        return array_values(array_filter([
             PermissionsServiceProvider::class,
-            SpatiePermissionServiceProvider::class,
+            \in_array(self::WITHOUT_SPATIE, $this->groups(), true) ? null : SpatiePermissionServiceProvider::class,
             NovaPermissionsServiceProvider::class,
             InertiaServiceProvider::class,
             NovaCoreServiceProvider::class,
             NovaServiceProvider::class,
-        ];
+        ]));
     }
 
     /**
@@ -93,7 +98,7 @@ abstract class TestCase extends Orchestra
             ]);
             $config->set('hashing.bcrypt.rounds', 4);
             $config->set('permissions.discover', []);
-            $config->set('permissions.subjects', [Post::class]);
+            $config->set('permissions.subjects', [...(array) $config->get('permissions.subjects', []), Post::class]);
             $config->set('permissions.spaces', Space::class);
             $config->set('session.driver', 'array');
         });
@@ -103,7 +108,10 @@ abstract class TestCase extends Orchestra
     {
         $this->loadLaravelMigrations();
         $this->loadMigrationsFrom(\dirname((string) (new ReflectionClass(Nova::class))->getFileName(), 2).'/database/migrations');
-        $this->migrateSpatieTables();
+
+        if (! \in_array(self::WITHOUT_SPATIE, $this->groups(), true)) {
+            $this->migrateSpatieTables();
+        }
     }
 
     /**
@@ -116,6 +124,22 @@ abstract class TestCase extends Orchestra
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
+    }
+
+    /**
+     * Boot one of the package's providers again, after the test changed a binding or its config.
+     *
+     * @param  class-string<ServiceProvider>  $provider
+     */
+    protected function rebootProvider(string $provider): void
+    {
+        $instance = $this->app->getProvider($provider);
+
+        if ($instance === null) {
+            throw new \LogicException(\sprintf('The provider [%s] is not registered.', $provider));
+        }
+
+        $this->app->call([$instance, 'boot']);
     }
 
     /**

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Igne\NovaPermissions;
 
+use Igne\NovaPermissions\Permissions\PermissionServiceProvider;
+use Igne\NovaPermissions\Roles\RoleStoreServiceProvider;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -20,6 +22,8 @@ final class NovaPermissionsServiceProvider extends ServiceProvider
      */
     private const array PROVIDERS = [
         PackageServiceProvider::class,
+        PermissionServiceProvider::class,
+        RoleStoreServiceProvider::class,
     ];
 
     public function register(): void
