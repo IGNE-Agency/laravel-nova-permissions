@@ -6,6 +6,7 @@ namespace Igne\NovaPermissions\Tests\Fixtures\Rules;
 
 use Igne\NovaPermissions\Roles\StoredRole;
 use Igne\NovaPermissions\Rules\RoleEditRule;
+use Igne\NovaPermissions\Tests\Fixtures\Enums\Space;
 use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Database\Eloquent\Model;
 
@@ -22,6 +23,6 @@ final class EditAnyRoleRule extends RoleEditRule
 
     public function mayGrant(Authorizable&Model $editor, StoredRole $role, string $permissionName): bool
     {
-        return $permissionName !== $this->managePermission->name();
+        return $permissionName !== $this->managePermission->name(Space::ADMIN);
     }
 }

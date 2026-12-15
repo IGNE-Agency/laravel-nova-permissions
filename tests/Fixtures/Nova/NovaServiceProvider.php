@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Igne\NovaPermissions\Tests\Fixtures\Nova;
 
+use Igne\NovaPermissions\Tool\PermissionsTool;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Nova\Dashboards\Main;
 use Laravel\Nova\Nova;
@@ -11,7 +12,7 @@ use Laravel\Nova\NovaApplicationServiceProvider;
 
 /**
  * The Nova setup of an app that runs the package: Nova's own login routes and
- * the main dashboard. Every user may open Nova.
+ * the main dashboard and the role management tool. Every user may open Nova.
  */
 final class NovaServiceProvider extends NovaApplicationServiceProvider
 {
@@ -38,4 +39,12 @@ final class NovaServiceProvider extends NovaApplicationServiceProvider
     }
 
     protected function resources(): void {}
+
+    /**
+     * @return list<PermissionsTool>
+     */
+    public function tools(): array
+    {
+        return [new PermissionsTool];
+    }
 }

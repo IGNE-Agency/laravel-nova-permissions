@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Igne\NovaPermissions\Roles\Contracts;
 
+use Igne\NovaPermissions\Exceptions\RoleChangeRefusedException;
 use Igne\NovaPermissions\Roles\SpatieRoleStore;
 use Igne\NovaPermissions\Roles\StoredRole;
 use Illuminate\Contracts\Auth\Access\Authorizable;
@@ -42,6 +43,9 @@ interface RoleStore
 
     /**
      * @param  list<string>  $permissionNames
+     *
+     * @throws RoleChangeRefusedException with code unknown_permission for a name the store does
+     *                                    not hold for the configured guard
      */
     public function grant(StoredRole $role, array $permissionNames): void;
 

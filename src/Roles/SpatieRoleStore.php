@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Igne\NovaPermissions\Roles;
 
 use Igne\NovaPermissions\Exceptions\NovaPermissionsException;
+use Igne\NovaPermissions\Exceptions\RoleChangeRefusedException;
 use Igne\NovaPermissions\Roles\Contracts\RoleStore;
+use Igne\NovaPermissions\Users\UserDirectory;
 use Illuminate\Contracts\Auth\Access\Authorizable;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -26,6 +28,7 @@ final readonly class SpatieRoleStore implements RoleStore
     public function __construct(
         private PermissionRegistrar $registrar,
         private RoleGuard $guard,
+        private UserDirectory $userDirectory,
         private Config $config,
     ) {}
 
@@ -77,6 +80,12 @@ final readonly class SpatieRoleStore implements RoleStore
             return;
         }
 
+        $missing = array_values(array_diff($permissionNames, $this->storedPermissionNames($permissionNames)));
+
+        if ($missing !== []) {
+            throw RoleChangeRefusedException::unknownPermission($missing);
+        }
+
         $this->model($role)->givePermissionTo($permissionNames);
     }
 
@@ -91,19 +100,9 @@ final readonly class SpatieRoleStore implements RoleStore
 
     public function holders(StoredRole $role, ?string $search, int $pageNumber, int $pageSize): LengthAwarePaginator
     {
-        $query = $this->model($role)->users()->getQuery();
-
-        if ($search !== null && $search !== '') {
-            $query->where(function (Builder $query) use ($search): void {
-                foreach ($this->searchColumns() as $column) {
-                    $query->orWhere($column, 'like', '%'.$search.'%');
-                }
-            });
-        }
-
         /** @var LengthAwarePaginator<int, Authorizable&Model> */
-        return $query
-            ->orderBy($this->titleColumn())
+        return $this->userDirectory
+            ->matching($this->model($role)->users()->getQuery(), $search)
             ->paginate($pageSize, ['*'], 'pageNumber', $pageNumber);
     }
 
@@ -156,6 +155,21 @@ final readonly class SpatieRoleStore implements RoleStore
     public function forgetCachedPermissions(): void
     {
         $this->registrar->forgetCachedPermissions();
+    }
+
+    /**
+     * The names of the given list that are stored for the configured guard.
+     *
+     * @param  list<string>  $permissionNames
+     * @return list<string>
+     */
+    private function storedPermissionNames(array $permissionNames): array
+    {
+        return self::names($this->permissionClass()::query()
+            ->where('guard_name', $this->guard->name())
+            ->whereIn('name', $permissionNames)
+            ->pluck('name')
+            ->all());
     }
 
     /**
@@ -219,23 +233,6 @@ final readonly class SpatieRoleStore implements RoleStore
         $value = $this->config->get($key);
 
         return \is_string($value) && $value !== '' ? $value : throw NovaPermissionsException::invalidConfig($key, 'must be a string');
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function searchColumns(): array
-    {
-        $columns = $this->config->get('nova-permissions.users.search', []);
-
-        return \is_array($columns) ? array_values(array_filter($columns, is_string(...))) : [];
-    }
-
-    private function titleColumn(): string
-    {
-        $column = $this->config->get('nova-permissions.users.title');
-
-        return \is_string($column) ? $column : throw NovaPermissionsException::invalidConfig('nova-permissions.users.title', 'must name a column');
     }
 
     private static function stored(Role $role): StoredRole
