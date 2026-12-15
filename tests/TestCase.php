@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Igne\NovaPermissions\Tests;
 
 use Igne\NovaPermissions\NovaPermissionsServiceProvider;
+use Igne\NovaPermissions\Permissions\ManagePermission;
+use Igne\NovaPermissions\Roles\Contracts\RoleStore;
+use Igne\NovaPermissions\Roles\StoredRole;
 use Igne\NovaPermissions\Tests\Fixtures\Enums\Space;
 use Igne\NovaPermissions\Tests\Fixtures\Nova\NovaServiceProvider;
 use Igne\NovaPermissions\Tests\Fixtures\Post;
@@ -124,6 +127,40 @@ abstract class TestCase extends Orchestra
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
+    }
+
+    /**
+     * A role in the store with the given permissions; seed the permissions first.
+     */
+    protected function role(string $name, string ...$permissionNames): StoredRole
+    {
+        $roleStore = $this->app->make(RoleStore::class);
+        $role = $roleStore->create($name);
+        $roleStore->grant($role, array_values($permissionNames));
+
+        return $role;
+    }
+
+    /**
+     * A role that may manage roles in the admin space.
+     */
+    protected function managerRole(string $name = 'Managers'): StoredRole
+    {
+        return $this->role($name, permission()->in(Space::ADMIN)->access(), $this->app->make(ManagePermission::class)->name(Space::ADMIN));
+    }
+
+    /**
+     * A user that holds the roles.
+     */
+    protected function userWith(StoredRole ...$roles): User
+    {
+        $user = User::factory()->create();
+
+        foreach ($roles as $role) {
+            $this->app->make(RoleStore::class)->assign($user, $role);
+        }
+
+        return $user->fresh() ?? $user;
     }
 
     /**

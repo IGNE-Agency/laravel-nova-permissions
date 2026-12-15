@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Igne\NovaPermissions\PackageServiceProvider;
 use Igne\NovaPermissions\Permissions\PermissionServiceProvider;
 use Igne\NovaPermissions\Roles\RoleStoreServiceProvider;
+use Igne\NovaPermissions\Rules\RuleServiceProvider;
 use Igne\NovaPermissions\Tests\Fixtures\User;
 
 it('registers the package\'s providers', function (string $provider): void {
@@ -13,6 +14,7 @@ it('registers the package\'s providers', function (string $provider): void {
     PackageServiceProvider::class,
     PermissionServiceProvider::class,
     RoleStoreServiceProvider::class,
+    RuleServiceProvider::class,
 ]);
 
 it('merges the package config', function (): void {
