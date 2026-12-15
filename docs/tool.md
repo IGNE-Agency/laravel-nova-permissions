@@ -66,3 +66,16 @@ A refused change is an RFC 9457 problem (`application/problem+json`) with a stab
 | `validation_failed` | 422 | Invalid input, with the messages per field in `errors`. |
 
 The access guard's role checks look roles up through laravel-permissions' `ResolvesRolePermissions`, which spatie's version does within the user's default guard: keep `nova-permissions.guard` the user model's default guard, or bind your own lookup.
+
+## The page
+
+- **Roles** on the left, searchable, with a dot per space (● the whole space, ◐ part of it, ○ none of it; hover a dot for the permissions) and 🔒 for a role the user may not edit. **New role** creates an empty one.
+- **Permissions** of the chosen role, grouped space → subject, with a select-all per space and per subject. A scoped name shows as "Update (Only own)". A name another one implies shows ticked and greyed out ("Follows from …"); a name the rule does not let the user grant is disabled with the reason.
+- Changes are a draft: a summary lists what a save grants (+) and revokes (−), with **Cancel** and **Save**, and shows a refusal inline. Switching roles, leaving the page or closing the tab asks first.
+- A role the user may not edit opens read-only, with the reason in a banner.
+- **Users** lists who holds the role, with a search and pages, and lets the user add and remove holders.
+- **Copy** shows the permissions the copy will not get because the user may not grant them, and asks to copy without them. **Rename** and **Delete** are disabled, with the reason, for app roles and roles the user holds; **Delete** also while users still hold the role.
+
+## Texts
+
+The server's texts are in `lang/{en,nl}/*.php`, under the `nova-permissions::` namespace; publish them with `php artisan vendor:publish --tag=nova-permissions-lang`. The page's texts are in `lang/vue/{locale}.json`, keyed by the English text. To change one, put the key in the app's `lang/vendor/nova-permissions/{locale}.json`; it wins over the package's.
