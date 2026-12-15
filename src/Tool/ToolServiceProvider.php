@@ -10,7 +10,7 @@ use Illuminate\Support\ServiceProvider;
 use Laravel\Nova\Nova;
 
 /**
- * The tool's page and API routes. Nova's tool routes do not run the viewNova gate by themselves,
+ * The tool's page and API routes, and its assets and Vue texts. Nova's tool routes do not run the viewNova gate by themselves,
  * so both route groups add Nova's API middleware, and the tool's Authorize middleware checks the
  * manage permission.
  */
@@ -21,6 +21,36 @@ final class ToolServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->app->booted($this->routes(...));
+
+        Nova::serving(function (): void {
+            $this->assets();
+            $this->translations();
+        });
+    }
+
+    /**
+     * The tool's script and stylesheet, on every Nova page, as the fields need them on resources.
+     * Nova serves an asset under a fixed name, so the name carries a hash of the build: a new
+     * build gets a new URL instead of a cached old one.
+     */
+    private function assets(): void
+    {
+        $script = $this->path('dist/js/nova-permissions.js');
+        $style = $this->path('dist/css/nova-permissions.css');
+
+        Nova::script('nova-permissions-'.md5_file($script), $script);
+        Nova::style('nova-permissions-'.md5_file($style), $style);
+    }
+
+    /**
+     * The Vue texts in the user's language, then the app's own for the same keys, which win.
+     */
+    private function translations(): void
+    {
+        $locale = $this->app->getLocale();
+
+        Nova::translations($this->path("lang/vue/{$locale}.json"));
+        Nova::translations($this->app->langPath("vendor/nova-permissions/{$locale}.json"));
     }
 
     private function routes(): void
