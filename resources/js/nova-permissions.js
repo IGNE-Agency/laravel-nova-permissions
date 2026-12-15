@@ -3,7 +3,14 @@
  * Nova. Every component uses the Vue and Nova globals Nova provides.
  */
 import NovaPermissionsPage from './pages/NovaPermissionsPage.vue'
+import RolesDetailField from './fields/roles/DetailField.vue'
+import RolesFormField from './fields/roles/FormField.vue'
+import RolesIndexField from './fields/roles/IndexField.vue'
 
-Nova.booting(() => {
+Nova.booting(app => {
   Nova.inertia('NovaPermissions', NovaPermissionsPage)
+
+  app.component('index-nova-permissions-roles-field', RolesIndexField)
+  app.component('detail-nova-permissions-roles-field', RolesDetailField)
+  app.component('form-nova-permissions-roles-field', RolesFormField)
 })
