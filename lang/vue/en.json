@@ -1,4 +1,5 @@
 {
+    "(implied)": "(implied)",
     ":count users still have this role": ":count users still have this role",
     ":page of :pages": ":page of :pages",
     ":role (copy)": ":role (copy)",
@@ -14,9 +15,11 @@
     "Delete": "Delete",
     "Delete :role": "Delete :role",
     "Delete this role? This cannot be undone.": "Delete this role? This cannot be undone.",
+    "direct": "direct",
     "Discard changes": "Discard changes",
     "Find a user to add": "Find a user to add",
     "Follows from :permissions": "Follows from :permissions",
+    "Hide details": "Hide details",
     "Keep editing": "Keep editing",
     "Loading…": "Loading…",
     "Locked": "Locked",
@@ -39,6 +42,7 @@
     "Search roles": "Search roles",
     "Search users": "Search users",
     "Select all": "Select all",
+    "Show details": "Show details",
     "Something went wrong.": "Something went wrong.",
     "The role was copied.": "The role was copied.",
     "The role was created.": "The role was created.",
@@ -47,6 +51,7 @@
     "The role was saved.": "The role was saved.",
     "Unsaved changes": "Unsaved changes",
     "Users": "Users",
+    "via :roles": "via :roles",
     "You have changes to this role that are not saved yet. Discard them?": "You have changes to this role that are not saved yet. Discard them?",
     "You may not grant these permissions, so the copy will not have them:": "You may not grant these permissions, so the copy will not have them:"
 }

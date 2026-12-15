@@ -16,6 +16,7 @@ One job per method, every one within the configured guard:
 | `holders($role, $search, $pageNumber, $pageSize)` | One page of the users that hold the role. |
 | `holderCount($role)` | How many users hold the role. |
 | `rolesOf($user)` | The roles the user holds. |
+| `rolePermissionNames($user)` | Per role the user holds, keyed by role name, its permission names, loaded without a query per role. |
 | `directPermissionNames($user)` | The permissions granted to the user itself, not through a role. |
 | `assign($user, $role)`, `remove($user, $role)` | Give a user a role and take it away. |
 | `forgetCachedPermissions()` | Forget every cached permission, so the next check reads the store. |

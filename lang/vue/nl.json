@@ -1,4 +1,5 @@
 {
+    "(implied)": "(afgeleid)",
     ":count users still have this role": "Nog :count gebruikers hebben deze rol",
     ":page of :pages": ":page van :pages",
     ":role (copy)": ":role (kopie)",
@@ -14,9 +15,11 @@
     "Delete": "Verwijderen",
     "Delete :role": ":role verwijderen",
     "Delete this role? This cannot be undone.": "Deze rol verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "direct": "direct",
     "Discard changes": "Wijzigingen weggooien",
     "Find a user to add": "Zoek een gebruiker om toe te voegen",
     "Follows from :permissions": "Volgt uit :permissions",
+    "Hide details": "Details verbergen",
     "Keep editing": "Verder bewerken",
     "Loading…": "Laden…",
     "Locked": "Vergrendeld",
@@ -39,6 +42,7 @@
     "Search roles": "Zoek rollen",
     "Search users": "Zoek gebruikers",
     "Select all": "Alles selecteren",
+    "Show details": "Details tonen",
     "Something went wrong.": "Er ging iets mis.",
     "The role was copied.": "De rol is gekopieerd.",
     "The role was created.": "De rol is aangemaakt.",
@@ -47,6 +51,7 @@
     "The role was saved.": "De rol is opgeslagen.",
     "Unsaved changes": "Niet-opgeslagen wijzigingen",
     "Users": "Gebruikers",
+    "via :roles": "via :roles",
     "You have changes to this role that are not saved yet. Discard them?": "Je hebt wijzigingen aan deze rol die nog niet zijn opgeslagen. Weggooien?",
     "You may not grant these permissions, so the copy will not have them:": "Je mag deze rechten niet toekennen, dus de kopie krijgt ze niet:"
 }

@@ -147,3 +147,20 @@ it('refuses to grant a permission the guard does not hold', function (): void {
 
     $this->store->grant($role, ['admin:post:fly']);
 })->throws(RoleChangeRefusedException::class, 'These permissions do not exist: admin:post:fly.');
+
+it('gives the permission names of every role a user holds, keyed by role name', function (): void {
+    $user = User::factory()->create();
+    $writer = $this->store->create('Writer');
+    $editor = $this->store->create('Editor');
+    $this->store->grant($writer, ['admin:post:create']);
+    $this->store->grant($editor, ['admin:post:update', 'admin:post:view']);
+    $this->store->create('Unassigned');
+
+    $this->store->assign($user, $writer);
+    $this->store->assign($user, $editor);
+
+    expect($this->store->rolePermissionNames($user))->toEqual([
+        'Editor' => ['admin:post:update', 'admin:post:view'],
+        'Writer' => ['admin:post:create'],
+    ]);
+});

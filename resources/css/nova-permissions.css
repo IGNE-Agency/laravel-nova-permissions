@@ -366,3 +366,22 @@
   color: var(--np-muted);
   cursor: not-allowed;
 }
+
+.np-permission-toggle {
+  margin-left: 0.75rem;
+  color: var(--np-primary);
+  font-size: 0.875rem;
+}
+
+.np-permission-details {
+  margin-top: 0.5rem;
+  max-width: 40rem;
+}
+
+.np-permission-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.125rem 0;
+  font-size: 0.875rem;
+}

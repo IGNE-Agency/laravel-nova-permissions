@@ -27,3 +27,20 @@ The form sends the chosen role keys as a JSON list. Before Nova saves the user, 
 Once Nova saved the user, the field applies the change in the same transaction: it takes the dropped roles away first and then adds the new ones, through the same actions as the [role management tool](tool.md), so a user can switch between roles of two exclusive spaces in one save.
 
 The field belongs on the resource of the guard's user model, which must hold roles (spatie's `HasRoles`). On any other resource it throws a `NovaPermissionsException`.
+
+## Permissions
+
+`Permissions` shows what a user may do, read-only. It is not on forms.
+
+```php
+use Igne\NovaPermissions\Fields\Permissions;
+
+Permissions::make(__('Permissions')),
+```
+
+- **Index** shows a dot per space: ● the whole space, ◐ part of it, ○ none of it. Hovering a dot lists the permissions it stands for.
+- **Detail** shows the same dots and a "Show details" toggle. The toggle opens a compact list of every permission the user holds, under its space and subject, with where it comes from: "via Editors, Writers" for the roles that grant it, "direct" for a permission given to the user itself, and "(implied)" for one that another permission implies, such as view through update. Above 20 lines the list gets a search box.
+
+The field's meta holds `summary` (per space: `space`, `label`, `state`, `grantedNames`, `total`, over the granted and implied names) and, off the index, `granted` (space → subject → permission with `name`, `label`, `roles`, `direct` and `implied`). Labels come from the permission tree, as in the [role management tool](tool.md).
+
+The lookup takes a fixed number of queries however many roles the user holds: the store loads every role's permissions in one go (`RoleStore::rolePermissionNames`).

@@ -213,7 +213,7 @@ final class Roles extends Field
     {
         return $model instanceof Authorizable && $model instanceof Model
             ? $model
-            : throw NovaPermissionsException::fieldOnNonUser(get_debug_type($model));
+            : throw NovaPermissionsException::fieldOnNonUser(self::class, get_debug_type($model));
     }
 
     private function roleStore(): RoleStore

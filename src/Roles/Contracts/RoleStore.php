@@ -71,6 +71,14 @@ interface RoleStore
     public function rolesOf(Authorizable&Model $user): array;
 
     /**
+     * Per role the user holds, keyed by role name and ordered by it, the names of the role's
+     * permissions. Loads them in one go, not one query per role.
+     *
+     * @return array<string, list<string>>
+     */
+    public function rolePermissionNames(Authorizable&Model $user): array;
+
+    /**
      * The names of the permissions granted to the user itself, not through a role.
      *
      * @return list<string>
