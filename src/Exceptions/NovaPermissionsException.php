@@ -34,10 +34,11 @@ final class NovaPermissionsException extends LogicException
         ));
     }
 
-    public static function fieldOnNonUser(string $modelClass): self
+    public static function fieldOnNonUser(string $fieldClass, string $modelClass): self
     {
         return new self(\sprintf(
-            'The roles field shows the roles of a user, but its resource is a [%s]: add it to the user resource.',
+            'The field [%s] shows a user\'s roles or permissions, but its resource is a [%s]: add it to the user resource.',
+            $fieldClass,
             $modelClass,
         ));
     }

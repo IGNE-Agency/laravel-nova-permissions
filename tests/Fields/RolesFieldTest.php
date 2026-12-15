@@ -280,4 +280,4 @@ it('refuses to sit on a resource of something other than a user', function (): v
     $post->exists = true;
 
     Roles::make('Roles')->resolve($post);
-})->throws(NovaPermissionsException::class, 'The roles field shows the roles of a user');
+})->throws(NovaPermissionsException::class, 'shows a user\'s roles or permissions');

@@ -121,6 +121,17 @@ final readonly class SpatieRoleStore implements RoleStore
             ->all());
     }
 
+    public function rolePermissionNames(Authorizable&Model $user): array
+    {
+        return $this->roleQuery()
+            ->whereIn($this->roleKeyName(), $this->pivotKeys($user, 'model_has_roles', $this->registrar->pivotRole))
+            ->with('permissions')
+            ->orderBy('name')
+            ->get()
+            ->mapWithKeys(static fn (Role $role): array => [self::stored($role)->name => self::names($role->permissions->pluck('name')->all())])
+            ->all();
+    }
+
     public function directPermissionNames(Authorizable&Model $user): array
     {
         $permissionClass = $this->permissionClass();

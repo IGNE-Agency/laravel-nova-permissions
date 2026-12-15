@@ -12,6 +12,7 @@ laravel-permissions builds the permission names from the app's models, action cl
 |---|---|---|
 | A Nova tool to manage roles, their permissions and their users | Off | Add `new PermissionsTool` to Nova's tools; see [Role management tool](docs/tool.md). |
 | A `Roles` field to show and change a user's roles on the user resource | Off | Add `Roles::make(__('Roles'))` to the user resource; see [Fields](docs/fields.md). |
+| A read-only `Permissions` field with what a user may do and where each permission comes from | Off | Add `Permissions::make(__('Permissions'))` to the user resource; see [Fields](docs/fields.md#permissions). |
 | Roles stored with spatie/laravel-permission, or with the app's own store | On with spatie | Bind your own `RoleStore`; see [Role store](docs/role-store.md). |
 | A `manageRoles` permission to open the tool, in every space or only some | Every space | `nova-permissions.spaces`; see [Role store](docs/role-store.md#the-manage-permission). |
 | Roles of the app's own role enum can never be renamed or deleted | Off | `nova-permissions.app_roles`; see [Rules](docs/rules.md). |
