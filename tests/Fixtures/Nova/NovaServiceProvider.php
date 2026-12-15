@@ -11,8 +11,9 @@ use Laravel\Nova\Nova;
 use Laravel\Nova\NovaApplicationServiceProvider;
 
 /**
- * The Nova setup of an app that runs the package: Nova's own login routes and
- * the main dashboard and the role management tool. Every user may open Nova.
+ * The Nova setup of an app that runs the package: Nova's own login routes,
+ * the main dashboard, the user resource with the roles field and the role
+ * management tool. Every user may open Nova.
  */
 final class NovaServiceProvider extends NovaApplicationServiceProvider
 {
@@ -38,7 +39,10 @@ final class NovaServiceProvider extends NovaApplicationServiceProvider
         return [new Main];
     }
 
-    protected function resources(): void {}
+    protected function resources(): void
+    {
+        Nova::resources([UserResource::class]);
+    }
 
     /**
      * @return list<PermissionsTool>

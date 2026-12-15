@@ -5,7 +5,8 @@
  */
 
 .np-page,
-.np-dialog-backdrop {
+.np-dialog-backdrop,
+.np-field {
   --np-border: rgba(var(--colors-gray-200));
   --np-muted: rgba(var(--colors-gray-500));
   --np-primary: rgba(var(--colors-primary-500));
@@ -15,7 +16,8 @@
 }
 
 .dark .np-page,
-.np-dialog-backdrop {
+.dark .np-field,
+.dark .np-dialog-backdrop {
   --np-border: rgba(var(--colors-gray-700));
   --np-surface: rgba(var(--colors-gray-800));
 }
@@ -345,4 +347,22 @@
   gap: 0.5rem;
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--np-border);
+}
+
+.np-role-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.np-role-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+}
+
+.np-role-choice--locked {
+  color: var(--np-muted);
+  cursor: not-allowed;
 }
