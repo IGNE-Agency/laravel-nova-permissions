@@ -1,0 +1,37 @@
+# igne-agency/laravel-nova-permissions
+
+Role and permission management for [Laravel Nova](https://nova.laravel.com) 5, built on [igne-agency/laravel-permissions](https://github.com/IGNE-Agency/laravel-permissions). Administrators decide which permissions belong to which role, copy, create, rename and delete custom roles, and assign users to roles. It works with [spatie/laravel-permission](https://github.com/spatie/laravel-permission), or with the app's own role store.
+
+## Why
+
+laravel-permissions builds the permission names from the app's models, action classes and enums, and stores nothing: roles, labels and admin screens are left to the app. Every app then builds its own role screen, and the public Nova permission packages sync whatever the request posts. That leaves the escalation paths open: an administrator who copies their own role, adds a permission and assigns the copy to themselves. This package is that screen once, tested, with one coded rule class that decides who may edit, grant, assign, rename and delete, and that by default stops anyone from editing a role they hold or changing their own roles.
+
+## Features
+
+| Feature | Default | Turn it on or off |
+|---|---|---|
+
+## Requirements
+
+- PHP 8.4
+- Laravel 13
+- Laravel Nova 5.11 or later
+- igne-agency/laravel-permissions 0.3
+- Optional: spatie/laravel-permission 7 or 8
+
+## Install
+
+```bash
+composer require igne-agency/laravel-nova-permissions
+```
+
+Publish the config to change the defaults, and the translations to change the package's texts:
+
+```bash
+php artisan vendor:publish --tag=nova-permissions-config
+php artisan vendor:publish --tag=nova-permissions-lang
+```
+
+## Documentation
+
+- [Development](docs/development.md)
