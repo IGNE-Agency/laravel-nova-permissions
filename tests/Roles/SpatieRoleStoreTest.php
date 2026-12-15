@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Igne\NovaPermissions\Exceptions\RoleChangeRefusedException;
 use Igne\NovaPermissions\Roles\Contracts\RoleStore;
 use Igne\NovaPermissions\Roles\SpatieRoleStore;
 use Igne\NovaPermissions\Roles\StoredRole;
@@ -140,3 +141,9 @@ it('makes a grant visible to the next check after flushing the cache', function 
 
     expect(User::query()->findOrFail($user->getKey())->can($name))->toBeTrue();
 });
+
+it('refuses to grant a permission the guard does not hold', function (): void {
+    $role = $this->store->create('Editor');
+
+    $this->store->grant($role, ['admin:post:fly']);
+})->throws(RoleChangeRefusedException::class, 'These permissions do not exist: admin:post:fly.');

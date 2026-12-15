@@ -7,6 +7,7 @@ namespace Igne\NovaPermissions;
 use Igne\NovaPermissions\Permissions\PermissionServiceProvider;
 use Igne\NovaPermissions\Roles\RoleStoreServiceProvider;
 use Igne\NovaPermissions\Rules\RuleServiceProvider;
+use Igne\NovaPermissions\Tool\ToolServiceProvider;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -26,6 +27,7 @@ final class NovaPermissionsServiceProvider extends ServiceProvider
         PermissionServiceProvider::class,
         RoleStoreServiceProvider::class,
         RuleServiceProvider::class,
+        ToolServiceProvider::class,
     ];
 
     public function register(): void

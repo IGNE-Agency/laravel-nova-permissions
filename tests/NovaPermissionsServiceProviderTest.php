@@ -7,6 +7,7 @@ use Igne\NovaPermissions\Permissions\PermissionServiceProvider;
 use Igne\NovaPermissions\Roles\RoleStoreServiceProvider;
 use Igne\NovaPermissions\Rules\RuleServiceProvider;
 use Igne\NovaPermissions\Tests\Fixtures\User;
+use Igne\NovaPermissions\Tool\ToolServiceProvider;
 
 it('registers the package\'s providers', function (string $provider): void {
     expect(app()->getProvider($provider))->toBeInstanceOf($provider);
@@ -15,6 +16,7 @@ it('registers the package\'s providers', function (string $provider): void {
     PermissionServiceProvider::class,
     RoleStoreServiceProvider::class,
     RuleServiceProvider::class,
+    ToolServiceProvider::class,
 ]);
 
 it('merges the package config', function (): void {

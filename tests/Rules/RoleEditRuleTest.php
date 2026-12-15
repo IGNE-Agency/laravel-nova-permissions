@@ -147,5 +147,5 @@ it('uses the app\'s own rule bound in the container', function (): void {
         ->and($rule->mayEdit($this->manager, $this->managers))->toBeTrue()
         ->and($rule->mayRename($this->manager, $this->managers))->toBeTrue()
         ->and($rule->mayAssign($this->manager, $this->manager, $this->managers))->toBeFalse()
-        ->and($rule->mayGrant($this->manager, $this->editors, app(ManagePermission::class)->name()))->toBeFalse();
+        ->and($rule->mayGrant($this->manager, $this->editors, app(ManagePermission::class)->name(Space::ADMIN)))->toBeFalse();
 });
